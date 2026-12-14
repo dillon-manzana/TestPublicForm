@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iframe test</title>
+<style>
+  body{margin:0;padding:16px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f7f8;color:#111}
+  form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  input{flex:1 1 320px;height:34px;padding:0 10px;border:1px solid #c9cdd2;border-radius:6px;font:inherit}
+  button{height:34px;padding:0 14px;border:0;border-radius:6px;background:#333;color:#fff;font:inherit;cursor:pointer}
+  #status{margin:0 0 12px;color:#555}
+  iframe{display:block;width:100%;max-width:480px;height:760px;border:2px dashed #d4480f;background:#fff}
+</style>
+</head>
+<body>
+  <form id="f">
+    <input id="u" type="url" value="https://6sense.com/1mind-demo-form" aria-label="URL to frame">
+    <button type="submit">Load in iframe</button>
+  </form>
+  <p id="status">Loads the URL in the frame below. If the site forbids framing, the frame stays blank or shows "refused to connect", and the browser console names the header that blocked it.</p>
+  <iframe id="frame" title="Embedded form"></iframe>
+<script>
+  const frame = document.getElementById('frame'), status = document.getElementById('status');
+  function load(url){
+    const t0 = performance.now();
+    status.textContent = 'Loading ' + url + ' …';
+    frame.onload = () => {
+      status.textContent = 'Frame fired a load event after ' + Math.round(performance.now() - t0) +
+        ' ms. A load event also fires when framing is blocked, so check whether the form is visible and look in the console.';
+    };
+    frame.src = url;
+  }
+  document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); load(document.getElementById('u').value.trim()); });
+  try { const p = new URLSearchParams(location.search).get('url'); if (p) document.getElementById('u').value = p; } catch (e) {}
+  load(document.getElementById('u').value.trim());
+</script>
+</body>
