@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo form test</title>
+<meta name="claude:search" content="A test page with a demo request form: business email, first name, last name, company and country, with inline validation errors. Below the form, test controls let you prefill fields and a session ID the way a chat widget would, and each submission shows the data the form would send. Looks like a clean, minimal lead-capture or book-a-demo form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f7f8f8;
+  --surface:#ffffff;
+  --text:#111214;
+  --muted:#9a9ca0;
+  --border:#cfd2d6;
+  --error:#d4480f;
+  --button:#3d3f3f;
+  --button-text:#ffffff;
+  --panel:#eef0f1;
+  --code:#e4e7e9;
+  --focus:#2f6fdf;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#17191b;--surface:#202326;--text:#eceef0;--muted:#81868c;--border:#3b4045;
+    --error:#ff7a45;--button:#e4e6e8;--button-text:#17191b;--panel:#202326;--code:#2a2e32;--focus:#7aa7ff;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#17191b;--surface:#202326;--text:#eceef0;--muted:#81868c;--border:#3b4045;
+  --error:#ff7a45;--button:#e4e6e8;--button-text:#17191b;--panel:#202326;--code:#2a2e32;--focus:#7aa7ff;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:470px;margin:0 auto;padding:24px 20px 48px}
+h1{font-weight:800;font-size:1.6rem;line-height:1.2;margin:0 0 10px;letter-spacing:-0.01em}
+.lede{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-size:1.05rem;line-height:1.5;margin:0 0 20px}
+.field{margin-bottom:20px}
+.field input,.field select{
+  width:100%;height:48px;padding:0 15px;font:500 0.95rem "Figtree",system-ui,sans-serif;color:var(--text);
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;outline:none;appearance:none;-webkit-appearance:none;
+}
+.field input::placeholder{color:var(--muted)}
+.field select:invalid,.field select.empty{color:var(--muted)}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.field input:focus-visible,.field select:focus-visible{border-color:var(--focus);box-shadow:0 0 0 1px var(--focus)}
+.field.has-error input,.field.has-error select{border-color:var(--error)}
+.err{display:none;color:var(--error);font-size:0.75rem;margin-top:6px}
+.field.has-error .err{display:block}
+button.submit{
+  width:100%;height:44px;margin-top:30px;border:0;border-radius:999px;background:var(--button);color:var(--button-text);
+  font:600 0.95rem "Figtree",system-ui,sans-serif;cursor:pointer;
+}
+button.submit:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.thanks{display:none;padding:24px 0}
+.thanks h2{font-weight:800;font-size:1.35rem;margin:0 0 8px}
+.thanks p{font-family:"Source Serif 4",Georgia,serif;line-height:1.5;margin:0 0 16px}
+.link-btn{background:none;border:0;padding:0;color:var(--text);text-decoration:underline;font:500 0.9rem "Figtree",sans-serif;cursor:pointer}
+details.tools{margin-top:40px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+details.tools summary{cursor:pointer;font-weight:600;font-size:0.9rem}
+.tools p.note{font-size:0.8rem;line-height:1.45;color:var(--muted);margin:10px 0 14px}
+.tools .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tools label{display:block;font-size:0.75rem;font-weight:500;margin-bottom:4px}
+.tools input{width:100%;height:34px;padding:0 10px;font:0.85rem "Figtree",sans-serif;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:6px}
+.tools .full{grid-column:1/-1}
+.tools .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.tools .row button{height:32px;padding:0 14px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:500 0.8rem "Figtree",sans-serif;cursor:pointer}
+.log{margin-top:14px}
+.log h3{font-size:0.8rem;font-weight:600;margin:0 0 6px}
+pre{margin:0;background:var(--code);border-radius:6px;padding:10px;font-size:0.75rem;line-height:1.45;overflow-x:auto;max-width:100%;white-space:pre}
+@media (max-width:420px){.tools .grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <form id="demo" novalidate>
+    <h1>Schedule your demo now.</h1>
+    <p class="lede">Please enter your details to get your demo.</p>
+
+    <div class="field" data-for="email">
+      <input id="email" name="Email" type="email" placeholder="Business email" autocomplete="email">
+      <div class="err">Please enter a valid business email address.</div>
+    </div>
+    <div class="field" data-for="firstName">
+      <input id="firstName" name="FirstName" type="text" placeholder="First name" autocomplete="given-name">
+      <div class="err">Please enter your first name.</div>
+    </div>
+    <div class="field" data-for="lastName">
+      <input id="lastName" name="LastName" type="text" placeholder="Last name" autocomplete="family-name">
+      <div class="err">Please enter your last name.</div>
+    </div>
+    <div class="field" data-for="company">
+      <input id="company" name="Company" type="text" placeholder="Company" autocomplete="organization">
+      <div class="err">Please enter your company name.</div>
+    </div>
+    <div class="field" data-for="country">
+      <select id="country" name="Country" required autocomplete="country-name">
+        <option value="" disabled selected>Country</option>
+        <option>United States</option><option>Canada</option><option>United Kingdom</option>
+        <option>Ireland</option><option>Germany</option><option>France</option><option>Netherlands</option>
+        <option>Spain</option><option>Italy</option><option>Sweden</option><option>India</option>
+        <option>Japan</option><option>Singapore</option><option>Australia</option><option>Brazil</option>
+        <option>Mexico</option><option>Other</option>
+      </select>
+      <div class="err">Please select your country.</div>
+    </div>
+    <input type="hidden" id="sessionId" name="sessionId">
+
+    <button class="submit" type="submit">Submit</button>
+  </form>
+
+  <section class="thanks" id="thanks" aria-live="polite">
+    <h2>Thanks, you’re all set.</h2>
+    <p>We’ve received your details. In a live setup, this is where the redirect or calendar would load.</p>
+    <button class="link-btn" type="button" id="again">Fill out the form again</button>
+  </section>
+
+  <details class="tools" open>
+    <summary>Test controls</summary>
+    <p class="note">Use these to simulate what the widget would pass into the form, like a session ID and details the visitor already gave in chat. If you host this page yourself, the same values also prefill from URL parameters (email, firstName, lastName, company, country, sessionId). On submit, the form also posts a <code>demo_form_submitted</code> message to the parent window so a host page can listen for it.</p>
+    <div class="grid">
+      <div class="full"><label for="t-session">Session ID</label><input id="t-session" placeholder="e.g. 0032cf3d-b711-…"></div>
+      <div><label for="t-email">Email</label><input id="t-email"></div>
+      <div><label for="t-company">Company</label><input id="t-company"></div>
+      <div><label for="t-first">First name</label><input id="t-first"></div>
+      <div><label for="t-last">Last name</label><input id="t-last"></div>
+    </div>
+    <div class="row">
+      <button type="button" id="prefill">Prefill the form</button>
+      <button type="button" id="clear">Clear everything</button>
+    </div>
+    <div class="log">
+      <h3>Last submission payload</h3>
+      <pre id="payload">Nothing submitted yet.</pre>
+    </div>
+  </details>
+</main>
+
+<script>
+(function(){
+  const form = document.getElementById('demo');
+  const thanks = document.getElementById('thanks');
+  const $ = id => document.getElementById(id);
+  const freeDomains = ['gmail.com','yahoo.com','hotmail.com','outlook.com','aol.com','icloud.com','live.com','msn.com','proton.me','protonmail.com','gmx.com','mail.com','yandex.com'];
+
+  function isBusinessEmail(v){
+    const m = /^[^\s@]+@([^\s@]+\.[^\s@]{2,})$/.exec(v.trim());
+    return !!m && !freeDomains.includes(m[1].toLowerCase());
+  }
+  const rules = {
+    email: v => isBusinessEmail(v),
+    firstName: v => v.trim().length > 0,
+    lastName: v => v.trim().length > 0,
+    company: v => v.trim().length > 0,
+    country: v => v !== ''
+  };
+  function check(id){
+    const ok = rules[id]($(id).value);
+    document.querySelector('.field[data-for="'+id+'"]').classList.toggle('has-error', !ok);
+    return ok;
+  }
+  Object.keys(rules).forEach(id => {
+    $(id).addEventListener('blur', () => { if ($(id).value !== '') check(id); });
+    $(id).addEventListener('input', () => {
+      const f = document.querySelector('.field[data-for="'+id+'"]');
+      if (f.classList.contains('has-error')) check(id);
+    });
+  });
+
+  function setCountry(val){
+    if (!val) return;
+    const opt = [...$('country').options].find(o => o.text.toLowerCase() === val.toLowerCase());
+    if (opt) $('country').value = opt.text;
+  }
+
+  // Prefill from URL parameters when hosted elsewhere
+  try {
+    const p = new URLSearchParams(location.search);
+    if (p.get('email')) $('email').value = p.get('email');
+    if (p.get('firstName')) $('firstName').value = p.get('firstName');
+    if (p.get('lastName')) $('lastName').value = p.get('lastName');
+    if (p.get('company')) $('company').value = p.get('company');
+    setCountry(p.get('country'));
+    const sid = p.get('sessionId') || p.get('sessionid');
+    if (sid) { $('sessionId').value = sid; $('t-session').value = sid; }
+  } catch(e) {}
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const results = Object.keys(rules).map(check);
+    if (results.includes(false)) {
+      const firstBad = Object.keys(rules)[results.indexOf(false)];
+      $(firstBad).focus();
+      return;
+    }
+    const payload = {
+      eventType: 'demo_form_submitted',
+      submittedAt: new Date().toISOString(),
+      values: {
+        Email: $('email').value.trim(),
+        FirstName: $('firstName').value.trim(),
+        LastName: $('lastName').value.trim(),
+        Company: $('company').value.trim(),
+        Country: $('country').value,
+        sessionId: $('sessionId').value || null
+      }
+    };
+    $('payload').textContent = JSON.stringify(payload, null, 2);
+    try { if (window.parent && window.parent !== window) window.parent.postMessage(payload, '*'); } catch(err) {}
+    form.style.display = 'none';
+    thanks.style.display = 'block';
+  });
+
+  $('again').addEventListener('click', () => {
+    thanks.style.display = 'none';
+    form.style.display = 'block';
+    $('email').focus();
+  });
+
+  $('prefill').addEventListener('click', () => {
+    $('sessionId').value = $('t-session').value.trim();
+    if ($('t-email').value) $('email').value = $('t-email').value.trim();
+    if ($('t-first').value) $('firstName').value = $('t-first').value.trim();
+    if ($('t-last').value) $('lastName').value = $('t-last').value.trim();
+    if ($('t-company').value) $('company').value = $('t-company').value.trim();
+    document.querySelectorAll('.field.has-error').forEach(f => f.classList.remove('has-error'));
+    thanks.style.display = 'none';
+    form.style.display = 'block';
+  });
+
+  $('clear').addEventListener('click', () => {
+    form.reset();
+    ['t-session','t-email','t-first','t-last','t-company','sessionId'].forEach(id => $(id).value = '');
+    document.querySelectorAll('.field.has-error').forEach(f => f.classList.remove('has-error'));
+    $('payload').textContent = 'Nothing submitted yet.';
+    thanks.style.display = 'none';
+    form.style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>
