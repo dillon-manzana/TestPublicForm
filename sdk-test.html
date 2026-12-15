@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDK form test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f8f8;--surface:#ffffff;--text:#111214;--muted:#6f7277;--border:#cfd2d6;--error:#d4480f;
+  --button:#3d3f3f;--button-text:#ffffff;--panel:#eef0f1;--code:#e4e7e9;--focus:#2f6fdf;--ok:#1f7a45;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;--bg:#17191b;--surface:#202326;--text:#eceef0;--muted:#9aa0a6;--border:#3b4045;
+    --error:#ff7a45;--button:#e4e6e8;--button-text:#17191b;--panel:#202326;--code:#2a2e32;--focus:#7aa7ff;--ok:#5fd08f;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;--bg:#17191b;--surface:#202326;--text:#eceef0;--muted:#9aa0a6;--border:#3b4045;
+  --error:#ff7a45;--button:#e4e6e8;--button-text:#17191b;--panel:#202326;--code:#2a2e32;--focus:#7aa7ff;--ok:#5fd08f;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:470px;margin:0 auto;padding:24px 16px 120px}
+h1{font-weight:800;font-size:1.6rem;line-height:1.2;margin:0 0 10px;letter-spacing:-0.01em}
+.lede{font-family:"Source Serif 4",Georgia,serif;font-size:1.05rem;line-height:1.5;margin:0 0 20px}
+.field{margin-bottom:20px}
+.field input,.field select{width:100%;height:48px;padding:0 15px;font:500 0.95rem "Figtree",system-ui,sans-serif;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;outline:none;appearance:none;-webkit-appearance:none}
+.field input::placeholder{color:#9a9ca0}
+.field select:invalid{color:#9a9ca0}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.field input:focus-visible,.field select:focus-visible{border-color:var(--focus);box-shadow:0 0 0 1px var(--focus)}
+.field.has-error input,.field.has-error select{border-color:var(--error)}
+.err{display:none;color:var(--error);font-size:0.75rem;margin-top:6px}
+.field.has-error .err{display:block}
+button.submit{width:100%;height:44px;margin-top:30px;border:0;border-radius:999px;background:var(--button);color:var(--button-text);font:600 0.95rem "Figtree",system-ui,sans-serif;cursor:pointer}
+button.submit:disabled{opacity:.6;cursor:default}
+button.submit:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.thanks{display:none;padding:24px 0}
+.thanks h2{font-weight:800;font-size:1.35rem;margin:0 0 8px}
+.thanks p{font-family:"Source Serif 4",Georgia,serif;line-height:1.5;margin:0 0 16px}
+.link-btn{background:none;border:0;padding:0;color:var(--text);text-decoration:underline;font:500 0.9rem "Figtree",sans-serif;cursor:pointer}
+details.tools{margin-top:40px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+details.tools summary{cursor:pointer;font-weight:600;font-size:0.9rem}
+.tools p{font-size:0.8rem;line-height:1.45;color:var(--muted);margin:10px 0}
+.tools label{display:block;font-size:0.75rem;font-weight:500;margin:10px 0 4px}
+.tools input{width:100%;height:34px;padding:0 10px;font:0.85rem "Figtree",sans-serif;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:6px}
+.status{font-size:0.8rem;margin:10px 0 0}
+.status.ok{color:var(--ok)} .status.bad{color:var(--error)}
+pre{margin:6px 0 0;background:var(--code);border-radius:6px;padding:10px;font-size:0.72rem;line-height:1.45;overflow-x:auto;max-width:100%;white-space:pre-wrap;word-break:break-word;max-height:260px}
+code{font-size:0.78rem}
+</style>
+</head>
+<body>
+<main>
+  <form id="demo" novalidate>
+    <h1>Schedule your demo now.</h1>
+    <p class="lede">Please enter your details to get your demo.</p>
+    <div class="field" data-for="email">
+      <input id="email" type="email" placeholder="Business email" autocomplete="email">
+      <div class="err">Please enter a valid business email address.</div>
+    </div>
+    <div class="field" data-for="firstName">
+      <input id="firstName" type="text" placeholder="First name" autocomplete="given-name">
+      <div class="err">Please enter your first name.</div>
+    </div>
+    <div class="field" data-for="lastName">
+      <input id="lastName" type="text" placeholder="Last name" autocomplete="family-name">
+      <div class="err">Please enter your last name.</div>
+    </div>
+    <div class="field" data-for="company">
+      <input id="company" type="text" placeholder="Company" autocomplete="organization">
+      <div class="err">Please enter your company name.</div>
+    </div>
+    <div class="field" data-for="country">
+      <select id="country" required autocomplete="country-name">
+        <option value="" disabled selected>Country</option>
+        <option>United States</option><option>Canada</option><option>United Kingdom</option><option>Ireland</option>
+        <option>Germany</option><option>France</option><option>Netherlands</option><option>Spain</option>
+        <option>Italy</option><option>Sweden</option><option>India</option><option>Japan</option>
+        <option>Singapore</option><option>Australia</option><option>Brazil</option><option>Mexico</option><option>Other</option>
+      </select>
+      <div class="err">Please select your country.</div>
+    </div>
+    <button class="submit" type="submit" id="submitBtn">Submit</button>
+  </form>
+
+  <section class="thanks" id="thanks" aria-live="polite">
+    <h2>Thanks, you’re all set.</h2>
+    <p>Your details were sent to the conversation. Siggy should pick it up from here.</p>
+    <button class="link-btn" type="button" id="again">Fill out the form again</button>
+  </section>
+
+  <details class="tools" open>
+    <summary>SDK test controls</summary>
+    <p>This page loads the 1mind launcher. On submit it calls <code>onemind.v1.sendSessionContextEvent</code> with the form values. Start a conversation in the widget first: the event needs a live session.</p>
+    <label for="eventName">Event name (must match the Event Listener)</label>
+    <input id="eventName" value="demo_form_submitted">
+    <p class="status" id="sdkStatus">Waiting for the launcher…</p>
+    <pre id="log">Nothing sent yet.</pre>
+  </details>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id) }
+  var params = new URLSearchParams(location.search)
+  var deployment = params.get('deployment') || 'deployment-f22pvwg5n7'
+  var conversationId = null
+
+  // Load the 1mind launcher (6sense sandbox by default; override with ?deployment=deployment-xxxx).
+  var s = document.createElement('script')
+  s.src = 'https://launcher.1mind.com/' + encodeURIComponent(deployment)
+  s.async = true
+  s.onerror = function () { setStatus('The launcher script failed to load (' + s.src + ').', 'bad') }
+  document.head.appendChild(s)
+
+  function setStatus(text, kind) { var el = $('sdkStatus'); el.textContent = text; el.className = 'status' + (kind ? ' ' + kind : '') }
+  function log(label, data) {
+    var line = '[' + new Date().toLocaleTimeString() + '] ' + label + (data !== undefined ? '\n' + JSON.stringify(data, null, 2) : '')
+    var el = $('log'); el.textContent = el.textContent === 'Nothing sent yet.' ? line : line + '\n\n' + el.textContent
+  }
+
+  // Wait for window.onemind (created by the launcher), then register a host-event handler.
+  var tries = 0
+  var poll = setInterval(function () {
+    tries++
+    if (window.onemind && window.onemind.v1) {
+      clearInterval(poll)
+      setStatus('SDK ready (' + deployment + ').', 'ok')
+      try {
+        window.onemind.v1.onHostEvent(function (p) {
+          log('Host event received', p)
+          if (p && p.conversationId) conversationId = p.conversationId
+          if (p && p.name === 'open_demo_form') {
+            if (p.email && !$('email').value) $('email').value = String(p.email)
+            if (p.firstName && !$('firstName').value) $('firstName').value = String(p.firstName)
+            if (p.lastName && !$('lastName').value) $('lastName').value = String(p.lastName)
+            if (p.company && !$('company').value) $('company').value = String(p.company)
+            $('demo').scrollIntoView({ behavior: 'smooth', block: 'start' })
+            $('email').focus()
+          }
+        })
+      } catch (e) { log('onHostEvent registration failed', { message: String(e && e.message || e) }) }
+      try {
+        window.onemind.v1.onConversationStarted(function (d) { log('Conversation started', d) })
+      } catch (e) {}
+    } else if (tries > 60) {
+      clearInterval(poll)
+      setStatus('No window.onemind after 30 s. The launcher may not run on this domain.', 'bad')
+    }
+  }, 500)
+
+  // Validation
+  var free = ['gmail.com','yahoo.com','hotmail.com','outlook.com','aol.com','icloud.com','live.com','msn.com','proton.me','protonmail.com','gmx.com','mail.com','yandex.com']
+  var rules = {
+    email: function (v) { var m = /^[^\s@]+@([^\s@]+\.[^\s@]{2,})$/.exec(v.trim()); return !!m && free.indexOf(m[1].toLowerCase()) === -1 },
+    firstName: function (v) { return v.trim().length > 0 },
+    lastName: function (v) { return v.trim().length > 0 },
+    company: function (v) { return v.trim().length > 0 },
+    country: function (v) { return v !== '' }
+  }
+  function check(id) {
+    var ok = rules[id]($(id).value)
+    document.querySelector('.field[data-for="' + id + '"]').classList.toggle('has-error', !ok)
+    return ok
+  }
+  Object.keys(rules).forEach(function (id) {
+    $(id).addEventListener('blur', function () { if ($(id).value !== '') check(id) })
+    $(id).addEventListener('input', function () { if (document.querySelector('.field[data-for="' + id + '"]').classList.contains('has-error')) check(id) })
+  })
+
+  // Prefill from URL params
+  ;['email','firstName','lastName','company'].forEach(function (k) { if (params.get(k)) $(k).value = params.get(k) })
+  if (params.get('country')) {
+    var opt = Array.prototype.find.call($('country').options, function (o) { return o.text.toLowerCase() === params.get('country').toLowerCase() })
+    if (opt) $('country').value = opt.text
+  }
+
+  $('demo').addEventListener('submit', async function (e) {
+    e.preventDefault()
+    var ids = Object.keys(rules), results = ids.map(check), bad = results.indexOf(false)
+    if (bad !== -1) { $(ids[bad]).focus(); return }
+
+    var payload = {
+      email: $('email').value.trim(),
+      firstName: $('firstName').value.trim(),
+      lastName: $('lastName').value.trim(),
+      company: $('company').value.trim(),
+      country: $('country').value,
+      submittedAt: new Date().toISOString(),
+      pageUrl: location.origin + location.pathname
+    }
+    if (conversationId) payload.conversationId = conversationId
+    var request = { event: $('eventName').value.trim() || 'demo_form_submitted', payload: payload }
+
+    if (!window.onemind || !window.onemind.v1) {
+      log('Not sent: the SDK is not loaded', request)
+      setStatus('Not sent: window.onemind is not available.', 'bad')
+      return
+    }
+    $('submitBtn').disabled = true
+    log('Sending sendSessionContextEvent', request)
+    try {
+      var result = await window.onemind.v1.sendSessionContextEvent(request)
+      log('Response', result)
+      var ok = !result || result.success !== false
+      setStatus(ok ? 'Event sent to the conversation.' : 'The widget refused the event: ' + (result && result.message), ok ? 'ok' : 'bad')
+      if (ok) { $('demo').style.display = 'none'; $('thanks').style.display = 'block' }
+    } catch (err) {
+      log('Error', { message: String(err && err.message || err), code: err && err.code, data: err && err.data })
+      setStatus('Send failed: ' + String(err && err.message || err), 'bad')
+    } finally {
+      $('submitBtn').disabled = false
+    }
+  })
+
+  $('again').addEventListener('click', function () { $('thanks').style.display = 'none'; $('demo').style.display = 'block'; $('email').focus() })
+})()
+</script>
+</body>
+</html>
